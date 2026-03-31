@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10" alignment="CENTER"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.tripcost.controller.MainController">
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="EN" onAction="#switchToEnglish"/>
+        <Button text="FR" onAction="#switchToFrench"/>
+    </HBox>
+
+    <Label fx:id="titleLabel" text="%title"/>
+
+    <TextField fx:id="distanceField" promptText="%distance" maxWidth="250"/>
+    <TextField fx:id="consumptionField" promptText="%consumption" maxWidth="250"/>
+    <TextField fx:id="priceField" promptText="%price" maxWidth="250"/>
+
+    <Button fx:id="calculateButton" text="%calculate" onAction="#calculate"/>
+
+    <Label fx:id="resultLabel"/>
+</VBox>
