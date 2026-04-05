@@ -1,19 +1,12 @@
 package com.example.tripcost.controller;
 
-import com.example.tripcost.MainApp;
+import com.example.tripcost.Localization;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
-import java.text.MessageFormat;
-import java.util.Locale;
-import java.util.ResourceBundle;
-
 public class MainController {
-
-    @FXML
-    private Label titleLabel;
 
     @FXML
     private TextField distanceField;
@@ -30,18 +23,11 @@ public class MainController {
     @FXML
     private Button calculateButton;
 
-    private ResourceBundle bundle;
-    private Locale currentLocale;
+    private String currentLang = "en";
 
     @FXML
     public void initialize() {
-        currentLocale = Locale.getDefault();
-        if (currentLocale.getLanguage().equals("fr")) {
-            currentLocale = new Locale("fr", "FR");
-        } else {
-            currentLocale = new Locale("en", "US");
-        }
-        bundle = ResourceBundle.getBundle("messages", currentLocale);
+        resultLabel.setText(Localization.getText("result", currentLang));
     }
 
     @FXML
@@ -54,33 +40,27 @@ public class MainController {
             double fuelNeeded = (consumption / 100.0) * distance;
             double totalCost = fuelNeeded * price;
 
-            String text = MessageFormat.format(
-                    bundle.getString("result.label"),
-                    String.format("%.2f", fuelNeeded),
-                    String.format("%.2f", totalCost)
-            );
+            String text = Localization.getText("result", currentLang) + ": "
+                    + String.format("%.2f", fuelNeeded)
+                    + " / "
+                    + String.format("%.2f", totalCost);
 
             resultLabel.setText(text);
+
         } catch (Exception e) {
-            resultLabel.setText(bundle.getString("invalid.input"));
+            resultLabel.setText(Localization.getText("error.invalid", currentLang));
         }
     }
 
     @FXML
     private void switchToEnglish() {
-        try {
-            MainApp.loadView(new Locale("en", "US"));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        currentLang = "en";
+        resultLabel.setText(Localization.getText("result", currentLang));
     }
 
     @FXML
     private void switchToFrench() {
-        try {
-            MainApp.loadView(new Locale("fr", "FR"));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        currentLang = "fr";
+        resultLabel.setText(Localization.getText("result", currentLang));
     }
 }
